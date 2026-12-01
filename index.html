@@ -49,8 +49,6 @@
 
 html,body{min-height:100%;margin:0}
 html{-webkit-text-size-adjust:100%}
-/* no rubber-band bounce: the sticky home head stays put when pulling down at the top (3.3.3) */
-html,body{overscroll-behavior:none}
 body{-webkit-touch-callout:none;padding-top:env(safe-area-inset-top,0px);-webkit-user-select:none;user-select:none;touch-action:manipulation}
 input{-webkit-user-select:text;user-select:text}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);transition:background-color .5s ease,color .5s ease;-webkit-font-smoothing:antialiased}
@@ -488,7 +486,7 @@ function cellLook(color, v, isToday) {
 /* ---------- store: everything lives on this phone ---------- */
 const DATA_KEY = 'slow-growing:data';
 // semantic version: big rework . new feature . small fix
-const VERSION = { label: '3.3.3', date: '2026.12.01' };
+const VERSION = { label: '3.3.4', date: '2026.12.01' };
 function seedData() {
   return { v: 1, theme: null, lastBackup: null, logs: {}, habits: [] };
 }
