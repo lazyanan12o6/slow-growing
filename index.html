@@ -55,7 +55,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);transition:ba
 button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
 button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-#app{max-width:430px;margin:0 auto;padding-inline:24px;box-sizing:border-box;overflow-x:hidden;min-height:100%}
+#app{max-width:430px;margin:0 auto;padding-inline:24px;box-sizing:border-box;overflow-x:hidden;overflow-x:clip;min-height:100%}
 .screen{padding-block:28px 56px;display:flex;flex-direction:column;gap:26px}
 .screen.tight{gap:18px}
 
@@ -229,7 +229,10 @@ h2{margin:0;font-size:16px;font-weight:600;letter-spacing:.1em;text-align:center
 
 /* menu, floating add button, settings */
 .iconbtn{width:48px;height:48px;border:none;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--ring)}
-.screen.home{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.screen.home{padding-top:0;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+/* sticky head on the home page (logo, tabs, month capsule); cards slide under it and fade out in the 26px gap below */
+.home-head{position:sticky;top:0;z-index:4;margin:calc(-1 * env(safe-area-inset-top,0px)) -24px 0;padding:calc(28px + env(safe-area-inset-top,0px)) 24px 0;display:flex;flex-direction:column;gap:26px;background-color:var(--bg);transition:background-color .5s ease}
+.home-head::after{content:'';position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;background-color:var(--bg);transition:background-color .5s ease;-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent)}
 /* soft fade at the bottom so the add button always stands clear of the cards */
 .fade-bottom{position:fixed;left:0;right:0;bottom:0;height:calc(115px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:4;background-color:var(--bg);transition:background-color .5s ease;-webkit-mask-image:linear-gradient(to bottom,transparent,#000);mask-image:linear-gradient(to bottom,transparent,#000)}
 .fab{position:fixed;width:67px;height:67px;border-radius:50%;border:none;padding:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;
@@ -483,7 +486,7 @@ function cellLook(color, v, isToday) {
 /* ---------- store: everything lives on this phone ---------- */
 const DATA_KEY = 'slow-growing:data';
 // semantic version: big rework . new feature . small fix
-const VERSION = { label: '3.3.1', date: '2026.10.27' };
+const VERSION = { label: '3.3.2', date: '2026.12.01' };
 function seedData() {
   return { v: 1, theme: null, lastBackup: null, logs: {}, habits: [] };
 }
@@ -732,6 +735,7 @@ function Home(p) {
   };
 
   return html`<div className="screen home">
+    <div className="home-head">
     <header className="top">
       <div className="brand">
         <button className="logo" aria-label="切換深色或淺色" onClick=${toggleTheme} dangerouslySetInnerHTML=${{ __html: LOGO }}></button>
@@ -754,6 +758,7 @@ function Home(p) {
       </div>
       <button className="arrow" aria-label="下個月" disabled=${monthOff >= 0} onClick=${() => shiftMonth(1)}><${Icon} name="right" size=${18} width=${1.8} /></button>
     </div>`}
+    </div>
 
     ${habits === null && html`<div className="empty">正在讀取你的習慣…</div>`}
     ${habits && habits.length === 0 && html`<div className="empty">還沒有習慣哦<br />按右下角的 ＋ 新增一個吧</div>`}
